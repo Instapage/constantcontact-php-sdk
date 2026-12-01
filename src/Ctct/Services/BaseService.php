@@ -81,7 +81,7 @@ abstract class BaseService
     {
         $ctctException = new CtctException($exception->getMessage(), $exception->getCode());
         $ctctException->setUrl((string) $exception->getRequest()->getUri());
-        $ctctException->setErrors(json_decode($exception->getResponse()->getBody()->getContents()));
+        $ctctException->setErrors(json_decode((string) $exception->getResponse()->getBody(), true) ?? []);
         return $ctctException;
     }
 }
